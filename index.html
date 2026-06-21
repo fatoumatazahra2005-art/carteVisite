@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Carte de visite SunuWork</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ece9e2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+
+  .cv-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  /* Standard business card: 85mm x 55mm */
+  .cv-card {
+    width: 85mm;
+    height: 55mm;
+    border-radius: 4mm;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+
+  .cv-label {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  /* ───── RECTO ───── */
+  .cv-front {
+    background: #16243d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6mm;
+  }
+  .cv-front-blob {
+    position: absolute;
+    top: -18mm;
+    right: -14mm;
+    width: 50mm;
+    height: 50mm;
+    background: #d17b4f;
+    border-radius: 50%;
+    opacity: .9;
+  }
+  .cv-front-blob2 {
+    position: absolute;
+    bottom: -20mm;
+    left: -16mm;
+    width: 38mm;
+    height: 38mm;
+    background: #1e3354;
+    border-radius: 50%;
+  }
+  .cv-logo {
+    position: relative;
+    z-index: 2;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: .2px;
+  }
+  .cv-logo span { color: #e8a877; }
+  .cv-tagline {
+    position: relative;
+    z-index: 2;
+    margin-top: 5px;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: #e8a877;
+    text-transform: uppercase;
+  }
+
+  /* ───── VERSO ───── */
+  .cv-back {
+    background: #fff;
+    padding: 6mm 6mm 5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cv-back-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .cv-back-logo {
+    font-size: 15px;
+    font-weight: 800;
+    color: #16243d;
+  }
+  .cv-back-logo span { color: #d17b4f; }
+
+  .cv-qr {
+    width: 16mm;
+    height: 16mm;
+    background: #fff;
+    border: 1px solid #16243d;
+    border-radius: 1.5mm;
+    padding: 1mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .cv-qr img, .cv-qr canvas {
+    width: 100% !important;
+    height: 100% !important;
+    image-rendering: pixelated;
+  }
+
+  .cv-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 2mm;
+  }
+  .cv-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.2px;
+    color: #2a2a2a;
+    font-weight: 500;
+  }
+  .cv-contact-row svg { width: 10px; height: 10px; flex-shrink: 0; }
+
+  .cv-back-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cv-tagline-quote {
+    font-size: 7.3px;
+    font-style: italic;
+    color: #888;
+    max-width: 48mm;
+    line-height: 1.35;
+  }
+  .cv-socials {
+    display: flex;
+    gap: 4px;
+  }
+  .cv-social {
+    width: 6.5mm;
+    height: 6.5mm;
+    border-radius: 50%;
+    background: #16243d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cv-social svg { width: 3.4mm; height: 3.4mm; }
+  .cv-social.orange { background: #d17b4f; }
+
+  .cv-divider {
+    height: 1px;
+    background: #eee;
+    margin: 2mm 0;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .cv-label { display: none; }
+    .cv-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cv-wrap">
+
+  <div>
+    <p class="cv-label">Recto</p>
+    <div class="cv-card cv-front">
+      <div class="cv-front-blob"></div>
+      <div class="cv-front-blob2"></div>
+      <div class="cv-logo">Sunu<span>Work</span></div>
+      <div class="cv-tagline">Louez · Réunissez · Réussissez</div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cv-label">Verso</p>
+    <div class="cv-card cv-back">
+
+      <div>
+        <div class="cv-back-top">
+          <div class="cv-back-logo">Sunu<span>Work</span></div>
+          <div class="cv-qr" id="cv-qr"></div>
+        </div>
+
+        <div class="cv-divider"></div>
+
+        <div class="cv-contacts">
+          <div class="cv-contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d17b4f" stroke-width="2"><path d="M22 16.92V19a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 17.7 19.5 19.5 0 0 1 5.3 11.4 19.79 19.79 0 0 1 3 2.18 2 2 0 0 1 5 0h2.09a2 2 0 0 1 2 1.72c.13 1 .36 2 .7 2.94a2 2 0 0 1-.46 2.11L8.09 7.91a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45c.94.34 1.94.57 2.94.7A2 2 0 0 1 24 17"/></svg>
+            +221 77 123 45 67
+          </div>
+          <div class="cv-contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d17b4f" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+            contact@sunuwork.sn
+          </div>
+          <div class="cv-contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d17b4f" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>
+            www.sunuwork.sn
+          </div>
+          <div class="cv-contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d17b4f" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Sacré-Cœur 3, Dakar
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-back-bottom">
+        <p class="cv-tagline-quote">"Des espaces pensés pour collaborer, échanger et réussir ensemble."</p>
+        <div class="cv-socials">
+          <div class="cv-social">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-2.9h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6v1.9H16l-.4 2.9h-2.2v7A10 10 0 0 0 22 12z"/></svg>
+          </div>
+          <div class="cv-social">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V9h3zm-1.5-11.3A1.7 1.7 0 1 1 6.5 4a1.7 1.7 0 0 1 0 3.7zM19 19h-3v-5c0-1.2-.4-2-1.6-2-.9 0-1.4.6-1.6 1.2-.1.2-.1.6-.1.9v4.9h-3s.1-8 0-9h3v1.3a3 3 0 0 1 2.7-1.5c2 0 3.5 1.3 3.5 4z"/></svg>
+          </div>
+          <div class="cv-social orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  new QRCode(document.getElementById("cv-qr"), {
+    text: "https://dev-sunu-work.pantheonsite.io/",
+    width: 240,
+    height: 240,
+    colorDark: "#16243d",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+
+</body>
+</html>
